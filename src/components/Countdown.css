@@ -1,0 +1,910 @@
+
+/* COUNTDOWN BACKGROUND */
+
+.countdown-section {
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 15px;
+  color: white;
+
+  background:
+    radial-gradient(ellipse at 50% 50%, #25104a 0%, transparent 55%),
+    radial-gradient(circle at 15% 20%, #102b55 0%, transparent 35%),
+    radial-gradient(circle at 85% 80%, #40104c 0%, transparent 35%),
+    linear-gradient(135deg, #030712, #09051c, #020617) !important;
+}
+
+/* BLOOD MOON */
+
+.blood-moon {
+  position: absolute;
+  top: 10%;
+  right: 12%;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ff7777, #b00020 55%, #38000d 85%);
+  box-shadow: 0 0 30px #ff002066, 0 0 80px #b4003059;
+  opacity: 0.8;
+  animation: moonGlow 4s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes moonGlow {
+  to {
+    box-shadow: 0 0 45px #ff0020b3, 0 0 100px #b4003080;
+  }
+}
+
+/* COSMIC EYE */
+
+.cosmic-eye {
+  position: absolute;
+  top: 55%;
+  left: 8%;
+  width: 110px;
+  height: 65px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #ff2020, #79001c 35%, #18000a 70%, transparent);
+  box-shadow: 0 0 25px #ff001e80;
+  opacity: 0.65;
+  transform: rotate(-15deg);
+  animation: eyePulse 3s infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes eyePulse {
+  to {
+    opacity: 0.9;
+    transform: rotate(-15deg) scale(1.15);
+  }
+}
+
+/* FLOWERS */
+
+#flowers-container,
+#particles-container,
+#stars-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#flowers-container,
+#particles-container,
+#stars-container {
+  z-index: 1;
+}
+
+.flower {
+  position: absolute;
+  top: -50px;
+  animation: flowerFall linear forwards;
+  filter: drop-shadow(0 0 8px #ffb6c1b3);
+}
+
+@keyframes flowerFall {
+  0% {
+    transform: translate(0, -50px) rotate(0);
+    opacity: 0;
+  }
+  10% { opacity: 1; }
+  25% { transform: translate(35px, 25vh) rotate(90deg); }
+  50% { transform: translate(-35px, 50vh) rotate(180deg); }
+  75% { transform: translate(30px, 75vh) rotate(270deg); }
+  100% {
+    transform: translate(-20px, 110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* PARTICLES */
+
+.particle {
+  position: absolute;
+  bottom: -20px;
+  border-radius: 50%;
+  background: #ffd6f0;
+  box-shadow: 0 0 8px #ffb6e6, 0 0 16px #ff69b4;
+  animation: particleFloat linear forwards;
+}
+
+@keyframes particleFloat {
+  0% { transform: translate(0, 0) scale(0); opacity: 0; }
+  20% { opacity: 1; transform: translate(15px, -20vh) scale(1); }
+  50% { transform: translate(-20px, -50vh) scale(1.3); }
+  100% { transform: translate(20px, -110vh) scale(.5); opacity: 0; }
+}
+
+/* STARS */
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 6px white;
+  animation: starTwinkle 2s infinite alternate;
+}
+
+@keyframes starTwinkle {
+  from { opacity: .2; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1.5); }
+}
+
+/* SHOOTING STARS */
+
+.shooting-star {
+  position: absolute;
+  width: 180px;
+  height: 3px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent, #96beff55, #fff);
+  box-shadow: 0 0 12px #96beff80;
+  transform: rotate(145deg);
+  animation: meteorMove 1.5s ease-out forwards;
+}
+
+@keyframes meteorMove {
+  0% { transform: translate(0, 0) rotate(145deg); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translate(-500px, 300px) rotate(155deg); opacity: 0; }
+}
+
+/* HEADING */
+
+.countdown-heading {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.birthday-icon {
+  font-size: 35px;
+  margin-bottom: 20px;
+  animation: flowerGlow 2s infinite alternate;
+}
+
+@keyframes flowerGlow {
+  to { transform: scale(1.15); opacity: 1; }
+}
+
+.countdown-heading h1 {
+  font-size: clamp(22px, 5vw, 52px);
+  font-weight: 800;
+  letter-spacing: 4px;
+  color: #ffd6e7;
+  text-shadow: 0 0 10px #ff69b4, 0 0 25px #ff69b499;
+}
+
+.countdown-heading p {
+  margin-top: 18px;
+  color: #f8c8dc;
+  font-size: 15px;
+  letter-spacing: 3px;
+}
+
+.heading-decoration {
+  margin-top: 25px;
+  color: #ffb6d9;
+}
+
+/* COUNTDOWN FRAME */
+
+.countdown-frame {
+  padding: 30px 20px;
+  border: 1px solid #ffb6c166;
+  border-radius: 22px;
+  background: #ffffff08;
+  animation: frameGlow 3s infinite alternate;
+}
+
+@keyframes frameGlow {
+  to {
+    box-shadow: 0 0 35px #ff69b440, inset 0 0 25px #ff69b41a;
+  }
+}
+
+.countdown-container {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+.countdown-container .col {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.countdown-box {
+  text-align: center;
+  padding: 15px 5px;
+  background: #ffc0cb12;
+  border: 1px solid #ffb6c159;
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+  transition: .3s ease;
+}
+
+.countdown-box:hover {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 0 25px #ff69b44d;
+}
+
+.countdown-box h2 {
+  color: #ffb6d9;
+  font-size: clamp(16px, 4vw, 55px);
+  font-weight: 800;
+  margin: 0;
+  text-shadow: 0 0 10px #ff69b4, 0 0 25px #ff69b4b3;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-box span {
+  display: block;
+  margin-top: 15px;
+  font-size: clamp(7px, 1.5vw, 12px);
+  letter-spacing: 1px;
+  color: #ffd6e7;
+}
+
+/* MOBILE */
+
+@media (max-width: 576px) {
+  .countdown-heading {
+    margin-bottom: 35px;
+  }
+
+  .countdown-heading h1 {
+    letter-spacing: 2px;
+  }
+
+  .countdown-heading p {
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+
+  .countdown-frame {
+    padding: 15px 8px;
+  }
+
+  .countdown-container {
+    gap: 5px;
+  }
+
+  .countdown-box {
+    padding: 12px 2px;
+  }
+
+  .countdown-box span {
+    font-size: 6px;
+    letter-spacing: 0;
+  }
+
+  .blood-moon {
+    width: 100px;
+    height: 100px;
+  }
+
+  .cosmic-eye {
+    width: 65px;
+    height: 40px;
+  }
+}
+html,
+body,
+#root {
+  min-height: 100%;
+  background: #08020e;
+}
+
+.countdown-section {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 80% 20%, #3b092d 0%, transparent 35%),
+    radial-gradient(circle at 15% 80%, #260b38 0%, transparent 40%),
+    #08020e;
+  color: white;
+}
+
+.countdown-box {
+  background: rgba(20, 5, 25, 0.8);
+  border: 1px solid rgba(255, 105, 180, 0.35);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background: #08020e !important;
+}
+
+.countdown-section {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 80% 20%, #4b1038, transparent 35%),
+    radial-gradient(circle at 15% 80%, #260b38, transparent 40%),
+    #08020e !important;
+  color: white;
+}
+
+.countdown-box {
+  background: rgba(20, 5, 25, 0.9) !important;
+  border: 1px solid #ff69b4 !important;
+}
+
+.countdown-box .countdown-number {
+  color: #ff69b4 !important;
+}
+/* Remove countdown boxes */
+.countdown-frame,
+.countdown-box {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+/* White countdown numbers */
+.countdown-number {
+  color: #ffffff !important;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.7);
+  font-size: 48px;
+}
+
+/* Remove frame decoration */
+.countdown-container {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Labels */
+.countdown-label {
+  color: #ffb6d9 !important;
+}
+/* Countdown numbers white */
+.countdown-section .countdown-box h2 {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Remove all boxes */
+.countdown-section .countdown-frame,
+.countdown-section .countdown-container,
+.countdown-section .countdown-box {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* Labels */
+.countdown-section .countdown-box span {
+  color: #ffb6d9 !important;
+}
+/* Remove countdown number backgrounds */
+
+.countdown-frame,
+.countdown-container,
+.countdown-box {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Keep numbers white */
+
+.countdown-box h2 {
+  color: #ffffff !important;
+  background: transparent !important;
+}
+/* FINAL COUNTDOWN DESIGN FIX */
+
+.countdown-section .countdown-frame {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  animation: none !important;
+  padding: 30px 20px;
+}
+
+.countdown-section .countdown-container {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.countdown-section .countdown-box {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  padding: 15px 5px;
+}
+
+.countdown-section .countdown-box:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.countdown-section .countdown-box h2 {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background: transparent !important;
+  text-shadow: 0 0 15px rgba(255,255,255,0.6);
+}
+
+.countdown-section .countdown-box span {
+  color: #ffd6e7 !important;
+}
+
+/* SOLAR SYSTEM BACKGROUND */
+
+.solar-system {
+  position: absolute;
+  width: 85vmin;
+  height: 85vmin;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* SUN */
+
+.sun {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 65px;
+  height: 65px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  background: radial-gradient(circle, #fff7a8, #ff9900);
+  box-shadow:
+    0 0 25px #ffb300,
+    0 0 60px #ff7300,
+    0 0 110px #ff4500;
+}
+
+/* ORBIT PATHS */
+
+.orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: orbitRotate linear infinite;
+}
+
+@keyframes orbitRotate {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* PLANETS */
+
+.planet {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 17px;
+  filter: drop-shadow(0 0 8px white);
+}
+
+/* MERCURY */
+
+.mercury-orbit {
+  width: 16%;
+  height: 16%;
+  animation-duration: 5s;
+}
+
+.mercury {
+  width: 13px;
+  height: 13px;
+  background: #aaa;
+}
+
+/* VENUS */
+
+.venus-orbit {
+  width: 25%;
+  height: 25%;
+  animation-duration: 8s;
+}
+
+.venus {
+  width: 19px;
+  height: 19px;
+  background: #d9a066;
+}
+
+/* EARTH */
+
+.earth-orbit {
+  width: 35%;
+  height: 35%;
+  animation-duration: 12s;
+}
+
+.earth {
+  font-size: 20px;
+}
+
+/* MARS */
+
+.mars-orbit {
+  width: 45%;
+  height: 45%;
+  animation-duration: 16s;
+}
+
+.mars {
+  width: 17px;
+  height: 17px;
+  background: #e64b2e;
+}
+
+/* JUPITER */
+
+.jupiter-orbit {
+  width: 56%;
+  height: 56%;
+  animation-duration: 22s;
+}
+
+.jupiter {
+  font-size: 27px;
+}
+
+/* SATURN */
+
+.saturn-orbit {
+  width: 67%;
+  height: 67%;
+  animation-duration: 28s;
+}
+
+.saturn {
+  font-size: 25px;
+}
+
+/* URANUS */
+
+.uranus-orbit {
+  width: 77%;
+  height: 77%;
+  animation-duration: 35s;
+}
+
+.uranus {
+  width: 22px;
+  height: 22px;
+  background: #73d9e9;
+}
+
+/* NEPTUNE */
+
+.neptune-orbit {
+  width: 87%;
+  height: 87%;
+  animation-duration: 42s;
+}
+
+.neptune {
+  width: 22px;
+  height: 22px;
+  background: #315de9;
+}
+
+/* KEEP CONTENT ABOVE SOLAR SYSTEM */
+
+.countdown-section .container {
+  z-index: 2;
+}
+
+@media (max-width: 576px) {
+  .solar-system {
+    width: 95vmin;
+    height: 95vmin;
+  }
+
+  .sun {
+    width: 40px;
+    height: 40px;
+    font-size: 30px;
+  }
+
+  .planet {
+    font-size: 13px;
+  }
+}
+/* HORIZONTAL SOLAR SYSTEM */
+
+.solar-system {
+  width: 100vw !important;
+  height: 100vh !important;
+  top: 50% !important;
+  left: 50% !important;
+}
+
+/* Sun center */
+
+.sun {
+  top: 50%;
+  left: 50%;
+}
+
+/* Horizontal elliptical orbits */
+
+.mercury-orbit {
+  width: 15vw;
+  height: 12vh;
+}
+
+.venus-orbit {
+  width: 25vw;
+  height: 20vh;
+}
+
+.earth-orbit {
+  width: 35vw;
+  height: 28vh;
+}
+
+.mars-orbit {
+  width: 45vw;
+  height: 36vh;
+}
+
+.jupiter-orbit {
+  width: 55vw;
+  height: 44vh;
+}
+
+.saturn-orbit {
+  width: 65vw;
+  height: 52vh;
+}
+
+.uranus-orbit {
+  width: 75vw;
+  height: 60vh;
+}
+
+.neptune-orbit {
+  width: 85vw;
+  height: 68vh;
+}
+
+/* PERFECT 360 DEGREE SOLAR SYSTEM */
+
+.solar-system {
+  width: 90vmin !important;
+  height: 90vmin !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+}
+
+.mercury-orbit {
+  width: 15%;
+  height: 15%;
+}
+
+.venus-orbit {
+  width: 25%;
+  height: 25%;
+}
+
+.earth-orbit {
+  width: 35%;
+  height: 35%;
+}
+
+.mars-orbit {
+  width: 45%;
+  height: 45%;
+}
+
+.jupiter-orbit {
+  width: 55%;
+  height: 55%;
+}
+
+.saturn-orbit {
+  width: 65%;
+  height: 65%;
+}
+
+.uranus-orbit {
+  width: 75%;
+  height: 75%;
+}
+
+.neptune-orbit {
+  width: 85%;
+  height: 85%;
+}
+
+/* All planets rotate full 360 degrees */
+
+@keyframes orbitRotate {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+.solar-system {
+  width: 90vmin !important;
+  height: 90vmin !important;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%) !important;
+}
+
+.orbit {
+  width: var(--orbit-size);
+  height: var(--orbit-size);
+  border-radius: 50%;
+}
+
+.mercury-orbit { --orbit-size: 15%; }
+.venus-orbit   { --orbit-size: 25%; }
+.earth-orbit   { --orbit-size: 35%; }
+.mars-orbit    { --orbit-size: 45%; }
+.jupiter-orbit { --orbit-size: 55%; }
+.saturn-orbit  { --orbit-size: 65%; }
+.uranus-orbit  { --orbit-size: 75%; }
+.neptune-orbit { --orbit-size: 85%; }
+.solar-system {
+  width: 90vmin !important;
+  height: 90vmin !important;
+  perspective: 1000px;
+}
+
+.orbit {
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotateX(70deg);
+  transform-style: preserve-3d;
+}
+
+@keyframes orbitRotate {
+  from {
+    transform: translate(-50%, -50%) rotateX(70deg) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotateX(70deg) rotate(360deg);
+  }
+}
+
+/* BIGGER 3D PLANETS */
+.planet {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0;
+  border: 1px solid rgba(255,255,255,0.3);
+  box-shadow:
+    inset -8px -6px 12px rgba(0,0,0,0.75),
+    inset 4px 3px 8px rgba(255,255,255,0.7),
+    0 0 15px rgba(255,255,255,0.25);
+}
+
+/* Individual planet sizes and colors */
+.mercury {
+  width: 15px;
+  height: 15px;
+  background: radial-gradient(circle at 30% 25%, #ddd, #777 55%, #222);
+}
+
+.venus {
+  width: 25px;
+  height: 25px;
+  background: radial-gradient(circle at 30% 25%, #fff0ad, #d69b38 55%, #663b12);
+}
+
+.earth {
+  width: 32px;
+  height: 32px;
+  background: radial-gradient(circle at 30% 25%, #b8f4ff, #1677d2 45%, #062044 85%);
+  box-shadow: inset -9px -5px 12px #001126,
+              0 0 16px #249bff;
+}
+
+.mars {
+  width: 27px;
+  height: 27px;
+  background: radial-gradient(circle at 30% 25%, #ffc08a, #d34b24 55%, #51180c);
+}
+
+.jupiter {
+  width: 48px;
+  height: 48px;
+  background: repeating-linear-gradient(
+    0deg,
+    #a65d32 0px,
+    #f0c18b 7px,
+    #9b4826 13px,
+    #e7b77e 19px
+  );
+  box-shadow: inset -12px -5px 15px #351609,
+              0 0 18px rgba(255,180,100,.4);
+}
+
+.saturn {
+  width: 42px;
+  height: 42px;
+  background: radial-gradient(circle at 30% 25%, #fff0b5, #c49b54 60%, #59401d);
+}
+
+.uranus {
+  width: 36px;
+  height: 36px;
+  background: radial-gradient(circle at 30% 25%, #d7ffff, #55c6d5 60%, #174b69);
+}
+
+.neptune {
+  width: 36px;
+  height: 36px;
+  background: radial-gradient(circle at 30% 25%, #8bcaff, #1456bd 60%, #061b50);
+}
+
+/* Saturn rings */
+.saturn::after {
+  content: "";
+  position: absolute;
+  width: 65px;
+  height: 20px;
+  border: 4px solid #d8bd85;
+  border-radius: 50%;
+  transform: rotate(-20deg);
+  box-shadow: 0 0 8px #e9c98c;
+}
+
+/* Planet shine */
+.planet::before {
+  content: "";
+  position: absolute;
+  top: 15%;
+  left: 20%;
+  width: 25%;
+  height: 25%;
+  background: rgba(255,255,255,.65);
+  border-radius: 50%;
+  filter: blur(3px);
+}
