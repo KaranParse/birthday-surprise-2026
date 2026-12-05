@@ -3,9 +3,6 @@ import { useEffect, useState, useRef } from "react";
 import "./Countdown.css";
 
 function Countdown({ onComplete }) {
-  // const birthday = new Date("2026-12-19T00:00:00");
-  const birthday = new Date(Date.now() + 1 * 60 * 1000);
-
   const tickSound = useRef(null);
 
   const [soundEnabled, setSoundEnabled] = useState(false);
@@ -13,17 +10,21 @@ function Countdown({ onComplete }) {
   const [particles, setParticles] = useState([]);
   const [shootingStars, setShootingStars] = useState([]);
 
+  // Birthday countdown: 19 December 2026
   function calculateTime() {
-    const difference = birthday - Date.now();
+    const now = new Date();
+    const birthday = new Date(2026, 11, 19, 0, 0, 0);
+    const difference = birthday.getTime() - now.getTime();
 
     if (difference <= 0) return null;
 
+    const totalSeconds = Math.floor(difference / 1000);
+
     return {
-      days: Math.floor(difference / 86400000),
-      hours: Math.floor((difference / 3600000) % 24),
-      minutes: Math.floor((difference / 60000) % 60),
-      seconds: Math.floor((difference / 1000) % 60),
-      milliseconds: difference % 1000,
+      days: Math.floor(totalSeconds / 86400),
+      hours: Math.floor((totalSeconds % 86400) / 3600),
+      minutes: Math.floor((totalSeconds % 3600) / 60),
+      seconds: totalSeconds % 60,
     };
   }
 
@@ -76,7 +77,7 @@ function Countdown({ onComplete }) {
   useEffect(() => {
     const timer = setInterval(() => {
       setTime(calculateTime());
-    }, 10);
+    }, 1000);
 
     return () => clearInterval(timer);
   }, []);
@@ -221,10 +222,7 @@ function Countdown({ onComplete }) {
                 <div className="col" key={label}>
                   <div className="countdown-box">
                     <h2>
-                      {String(value).padStart(
-                        label === "milliseconds" ? 3 : 2,
-                        "0"
-                      )}
+                      {String(value).padStart(2, "0")}
                     </h2>
 
                     <span>{label.toUpperCase()}</span>
